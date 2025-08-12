@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#ef4444', // red-500
+              secondary: '#3b82f6', // blue-500
+              accent: '#64748b', // slate-500
+              light: '#f1f5f9', // slate-100
+              navblue: '#1e40af', // blue-900
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-light min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-navblue shadow px-8 py-4 flex items-center justify-center">
+        <div class="text-2xl font-bold text-white flex items-center gap-3">
+            <i class="fas fa-tasks"></i>
+            Task Form
+        </div>
+    </nav>
+    <div class="flex-1 flex flex-col justify-center items-center">
+        <div class="bg-secondary/90 rounded-2xl shadow-xl p-8 w-full max-w-lg mt-8">
+            <h2 class="text-3xl font-bold text-white text-center mb-6 flex items-center justify-center gap-2"><i class="fas fa-tasks"></i> Task Form</h2>
+            <form th:action="${task.id} == null ? @{/admin/tasks/add} : @{'/admin/tasks/edit/' + ${task.id}}" method="post" th:object="${task}" class="space-y-4">
+                <div th:if="${error}" class="text-red-200 text-center" th:text="${error}"></div>
+                <div th:if="${success}" class="text-blue-200 text-center" th:text="${success}"></div>
+                <div>
+                    <label class="block text-white">Task Name</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-primary"><i class="fas fa-tasks"></i></span>
+                        <input type="text" th:field="*{taskName}" class="w-full pl-10 pr-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary" required />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-white">Description</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-primary"><i class="fas fa-align-left"></i></span>
+                        <textarea th:field="*{description}" class="w-full pl-10 pr-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-white">Due Date</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-primary"><i class="fas fa-calendar-alt"></i></span>
+                        <input type="date" th:field="*{dueDate}" class="w-full pl-10 pr-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary" required />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-white">Status</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-primary"><i class="fas fa-flag"></i></span>
+                        <select th:field="*{status}" class="w-full pl-10 pr-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="STARTING">STARTING</option>
+                            <option value="PENDING">PENDING</option>
+                            <option value="COMPLETED">COMPLETED</option>
+                            <option value="CANCELLED">CANCELLED</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-white">Assigned User</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-primary"><i class="fas fa-user"></i></span>
+                        <select name="assignedUserId" class="w-full pl-10 pr-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.fullName}"></option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white font-semibold py-2 rounded hover:bg-secondary transition flex items-center justify-center gap-2"><i class="fas fa-save"></i> Save</button>
+            </form>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-white shadow mt-8 py-4 text-center text-gray-500 flex items-center justify-center gap-4">
+        <span>&copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span> Task Management.</span>
+        <span class="flex gap-3 text-primary">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-linkedin"></i>
+            <i class="fas fa-envelope"></i>
+        </span>
+        <span>All rights reserved.</span>
+    </footer>
+</body>
+</html> 

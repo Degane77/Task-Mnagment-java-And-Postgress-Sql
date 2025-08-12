@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#ef4444', // red-500
+              secondary: '#3b82f6', // blue-500
+              accent: '#64748b', // slate-500
+              navblue: '#1e40af', // blue-900
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-primary min-h-screen flex items-center justify-center">
+    <div class="bg-secondary/90 rounded-lg shadow-lg p-8 w-full max-w-lg">
+        <h2 class="text-3xl font-bold text-center text-white mb-6">User Form</h2>
+        <form th:action="${user.id} == null ? @{/admin/users/add} : @{'/admin/users/edit/' + ${user.id}}" method="post" th:object="${user}" class="space-y-4">
+            <div th:if="${error}" class="text-red-200 text-center" th:text="${error}"></div>
+            <div th:if="${success}" class="text-blue-200 text-center" th:text="${success}"></div>
+            <div>
+                <label class="block text-white">Full Name</label>
+                <input type="text" th:field="*{fullName}" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary" required />
+            </div>
+            <div>
+                <label class="block text-white">Email</label>
+                <input type="email" th:field="*{email}" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary" required />
+            </div>
+            <div>
+                <label class="block text-white">Password</label>
+                <input type="password" th:field="*{password}" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary" required />
+            </div>
+            <div>
+                <label class="block text-white">Role</label>
+                <select th:field="*{role}" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                    <option value="USER">USER</option>
+                    <option value="ADMIN">ADMIN</option>
+                </select>
+            </div>
+            <button type="submit" class="w-full bg-primary text-white font-semibold py-2 rounded hover:bg-secondary transition">Save</button>
+        </form>
+    </div>
+</body>
+</html> 
